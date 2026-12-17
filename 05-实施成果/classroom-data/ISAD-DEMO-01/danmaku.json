@@ -1,0 +1,41 @@
+{
+  "schema_version": "cf-archive-1.0",
+  "room": "ISAD-DEMO-01",
+  "category": "danmaku",
+  "generated_at": "2026-12-17T09:30:00.000Z",
+  "cursor": 104,
+  "record_count": 4,
+  "source": "cloud_poll",
+  "records": [
+    {
+      "id": 101,
+      "content": "示例弹幕：老师这题我再听一遍",
+      "nickname": "同学甲",
+      "visible": true,
+      "created_at": "2026-12-17T09:30:00.000Z"
+    },
+    {
+      "id": 102,
+      "content": "示例弹幕：已提交答案",
+      "nickname": "同学乙",
+      "visible": true,
+      "created_at": "2026-12-17T09:30:00.000Z"
+    },
+    {
+      "id": 103,
+      "content": "示例弹幕：谢谢讲解",
+      "nickname": "同学甲",
+      "visible": true,
+      "created_at": "2026-12-17T09:30:00.000Z"
+    },
+    {
+      "id": 104,
+      "content": "示例弹幕：被隐藏的一条",
+      "nickname": "同学丙",
+      "visible": false,
+      "created_at": "2026-12-17T09:30:00.000Z"
+    }
+  ],
+  "sample": true,
+  "note": "示例/虚构数据，仅用于 D5 成果展示与自动化校验；不含真实学号、凭据与答案键"
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": "cf-archive-1.0",
+  "room": "ISAD-DEMO-01",
+  "category": "manifest",
+  "generated_at": "2026-12-17T09:30:00.000Z",
+  "cursor": 9002,
+  "record_count": 7,
+  "source": "computed",
+  "commit_sha": "",
+  "masked_student_id": "2503****8001",
+  "files": [
+    {
+      "path": "classroom-data/ISAD-DEMO-01/roster-attendance.json",
+      "category": "roster-attendance",
+      "cursor": 0,
+      "record_count": 4,
+      "source": "local_state",
+      "commit_sha": ""
+    },
+    {
+      "path": "classroom-data/ISAD-DEMO-01/danmaku.json",
+      "category": "danmaku",
+      "cursor": 104,
+      "record_count": 4,
+      "source": "cloud_poll",
+      "commit_sha": ""
+    },
+    {
+      "path": "classroom-data/ISAD-DEMO-01/questions.json",
+      "category": "questions",
+      "cursor": 9002,
+      "record_count": 2,
+      "source": "cloud_poll",
+      "commit_sha": ""
+    },
+    {
+      "path": "classroom-data/ISAD-DEMO-01/answers.json",
+      "category": "answers",
+      "cursor": 5005,
+      "record_count": 5,
+      "source": "cloud_poll",
+      "commit_sha": ""
+    },
+    {
+      "path": "classroom-data/ISAD-DEMO-01/stats.csv",
+      "category": "stats",
+      "cursor": 0,
+      "record_count": 4,
+      "source": "computed",
+      "commit_sha": ""
+    },
+    {
+      "path": "classroom-data/ISAD-DEMO-01/manifest.json",
+      "category": "manifest",
+      "cursor": 0,
+      "record_count": 0,
+      "source": "computed",
+      "commit_sha": ""
+    },
+    {
+      "path": "classroom-data/ISAD-DEMO-01/security-events.json",
+      "category": "security-events",
+      "cursor": 0,
+      "record_count": 4,
+      "source": "computed",
+      "commit_sha": ""
+    }
+  ],
+  "mask_rule": "保留前 4 后 4、中间掩码；同一课堂内同一学号映射一致且不可逆",
+  "privacy_boundary": "完整学号、凭据与答案键均不入仓；stats.csv 仅含聚合值",
+  "note": "示例/虚构数据，仅用于 D5 成果展示与自动化校验；不含真实学号、凭据与答案键；commit_sha 为空串表示示例未实际提交",
+  "sample": true
+}

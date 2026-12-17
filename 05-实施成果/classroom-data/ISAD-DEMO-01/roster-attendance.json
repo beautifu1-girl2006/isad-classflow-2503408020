@@ -1,0 +1,57 @@
+{
+  "schema_version": "cf-archive-1.0",
+  "room": "ISAD-DEMO-01",
+  "category": "roster-attendance",
+  "generated_at": "2026-12-17T09:30:00.000Z",
+  "cursor": 0,
+  "record_count": 4,
+  "source": "local_state",
+  "records": [
+    {
+      "masked_student_id": "2503****8001",
+      "major": "信息资源管理",
+      "default_source": "",
+      "status": "正常",
+      "note": "",
+      "changed_at": "2026-12-17T09:30:00.000Z",
+      "operator_role": "teacher",
+      "change_from": "",
+      "change_to": "正常"
+    },
+    {
+      "masked_student_id": "2503****8002",
+      "major": "未填写",
+      "default_source": "major_empty",
+      "status": "迟到",
+      "note": "示例备注",
+      "changed_at": "2026-12-17T09:30:00.000Z",
+      "operator_role": "teacher",
+      "change_from": "正常",
+      "change_to": "迟到"
+    },
+    {
+      "masked_student_id": "2503****8003",
+      "major": "图书馆学",
+      "default_source": "",
+      "status": "请假",
+      "note": "",
+      "changed_at": "2026-12-17T09:30:00.000Z",
+      "operator_role": "teacher",
+      "change_from": "正常",
+      "change_to": "请假"
+    },
+    {
+      "masked_student_id": "2503****8004",
+      "major": "信息管理与信息系统",
+      "default_source": "",
+      "status": "正常",
+      "note": "",
+      "changed_at": "2026-12-17T09:30:00.000Z",
+      "operator_role": "teacher",
+      "change_from": "",
+      "change_to": "正常"
+    }
+  ],
+  "sample": true,
+  "note": "示例/虚构数据，仅用于 D5 成果展示与自动化校验；不含真实学号、凭据与答案键"
+}
