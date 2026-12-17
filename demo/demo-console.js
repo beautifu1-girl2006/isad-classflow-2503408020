@@ -27,20 +27,71 @@
      checkTeacherCode() 校验链路可现场走通。完整值不写入本仓库任何提交物。 */
   var DEMO_TEACHER_CODE = "isad-teacher-****";
 
+  var LAST_ERROR = "";
   function print(title, text){
-    out.textContent = "【" + title + "】\n" + String(text == null ? "(无输出)" : text);
+    var s = "【" + title + "】\n" + String(text == null ? "(无输出)" : text);
+    if(out) out.textContent = s;
+    else if(badge) badge.textContent = s.split("\n")[0];
   }
   function status(){
+    if(!badge) return;
     var id = window.ClassFlowCloud ? window.ClassFlowCloud.getIdentity() : null;
-    badge.textContent = "当前身份：" + (id ? (id.role === "teacher" ? "教师" : "学生") + " · " + id.nickname : "未进入课堂") +
+    var miss = missing();
+    badge.textContent = "环境：" + (miss.length ? "异常（缺 " + miss.join("、") + "）" : "就绪") +
+      "　|　当前身份：" + (id ? (id.role === "teacher" ? "教师" : "学生") + " · " + id.nickname : "未进入课堂") +
       "　|　课堂：" + (window.DEMO_MOCK ? window.DEMO_MOCK.room() : "-");
+    badge.style.color = miss.length ? "#B4232A" : "#1F6B5C";
+  }
+  /* 依赖自检：把「点了没反应」变成明确的诊断文字 */
+  function missing(){
+    var m = [];
+    if(!window.ClassFlow) m.push("classflow.js");
+    if(!window.ClassFlowCloud) m.push("classflow-cloud.js");
+    if(!window.DEMO_MOCK) m.push("mock-cloud-sdk.js");
+    if(!window.DEMO_DATA) m.push("demo-data.js");
+    return m;
+  }
+  function diagnose(){
+    var miss = missing();
+    if(!miss.length) return "";
+    return "【环境自检 · 未就绪】\n缺少脚本：" + miss.join("、") + "\n\n" +
+      "常见原因：只保存了单个 .html 文件、在 GitHub 仓库文件列表里直接点开源码、" +
+      "或 demo/ 目录不完整，导致同目录下的 JS 依赖没有加载。\n\n" +
+      "正确打开方式：\n" +
+      "1) 线上（推荐）：https://beautifu1-girl2006.github.io/isad-classflow-2503408020/ →「进入演示 →」\n" +
+      "2) 本地完整仓库：Code → Download ZIP 解压整个文件夹，双击根目录 index.html；" +
+      "或在仓库根执行 python -m http.server 8000 后访问 http://localhost:8000/\n\n" +
+      "诊断要点：本控制台须与 demo-data.js / mock-cloud-sdk.js / app.js / " +
+      "classflow-cloud.js / classflow.js 放在同一目录树中，按页面尾部顺序加载。";
   }
   function need(){
-    if(!window.ClassFlow || !window.ClassFlowCloud){
-      print("提示", "改进后的脚本未加载，请检查 demo/ 目录文件是否完整。");
+    var miss = missing();
+    if(miss.length){
+      print("环境自检 · 无法运行", diagnose() || ("缺少脚本：" + miss.join("、")));
+      status();
       return false;
     }
     return true;
+  }
+  /* 统一异常兜底：任何按钮出错都必须在输出区给出反馈，不允许静默无反应 */
+  function guard(label, fn){
+    return function(){
+      try {
+        var r = fn();
+        if(r && typeof r.then === "function"){
+          Promise.resolve(r).catch(function(e){
+            LAST_ERROR = String(e && e.stack || e);
+            print("运行错误 · " + label, LAST_ERROR + "\n\n" + diagnose());
+            status();
+          });
+        }
+        status();
+      } catch(e){
+        LAST_ERROR = String(e && e.stack || e);
+        print("运行错误 · " + label, LAST_ERROR + "\n\n" + diagnose());
+        status();
+      }
+    };
   }
 
   /* ① 打开导入弹窗并填入含脏数据的示例名单，触发真实的解析与预览 */
@@ -91,7 +142,7 @@
   function showStats(){
     if(!need()) return;
     window.ClassFlow.showStats(1);
-    setTimeout(function(){
+    setTimeout(guard("④ 统计", function(){
       var st = window.ClassFlow.getLastStats();
       if(!st){ print("A4 统计", "正在加载答卷，请稍候再点一次「查看统计」。"); return; }
       var csv = window.ClassFlow.exportStatsCsv(st, new Date().toISOString());
@@ -103,7 +154,7 @@
         "学情提示：" + stripTags(window.ClassFlow.renderDifficultyHint(st)) + "\n\n" +
         "exportStatsCsv() 真实输出（UTF-8 含 BOM，首字符 U+FEFF）：\n" + csv.replace(/^\uFEFF/, "\\uFEFF") +
         "\n\n弹窗中的「导出 CSV」按钮为同一函数的下载入口。");
-    }, 260);
+    }), 260);
   }
 
   /* ④ 归档文本预览：调用真实 buildArchiveText / archiveClassroomData(dryRun) */
@@ -263,7 +314,11 @@
 
   function build(){
     var panel = el("div", "demo-console");
-    panel.appendChild(el("div", "dc-title", "演示控制台 · 本地 mock 环境"));
+    var title = el("div", "dc-title", "演示控制台 · 本地 mock 环境　[点击收起/展开]");
+    title.style.cursor = "pointer";
+    title.title = "窄窗口下可收起，避免遮挡教材正文";
+    title.addEventListener("click", function(){ panel.classList.toggle("dc-collapsed"); });
+    panel.appendChild(title);
     panel.appendChild(el("div", "dc-note",
       "教材页面与悬浮条为真实资源；云端 SDK 为本地内存实现，数据全部示例 / 虚构。不向任何线上环境写入数据。"));
     badge = el("div", "dc-badge", "");
@@ -287,12 +342,15 @@
     items.forEach(function(it){
       var b = el("button", "dc-btn", it[0]);
       b.type = "button";
-      b.addEventListener("click", it[1]);
+      b.addEventListener("click", guard(it[0], it[1]));
       box.appendChild(b);
     });
     panel.appendChild(box);
     panel.appendChild(el("div", "dc-sub", "运行输出（由改动后的真实代码产生，未改写）"));
-    out = el("pre", "dc-out", "点击上方按钮开始演示。建议顺序：① → ⑨ → ⑩ → ④ → ⑤ → ⑥ → ⑫。\n\n右下角 ClassFlow 悬浮条五个按钮（名单 / 互动 / 弹幕 / 练习 / 上传）均可点击，与线上站点一致。\n全量操作说明：仓库根目录 使用说明.md；提交材料：提交说明.md；示例文件：示例文件/。");
+    var intro = diagnose() || ("点击上方按钮开始演示。建议顺序：① → ⑨ → ⑩ → ④ → ⑤ → ⑥ → ⑫。\n\n" +
+      "右下角 ClassFlow 悬浮条五个按钮（名单 / 互动 / 弹幕 / 练习 / 上传）均可点击，与线上站点一致。\n" +
+      "全量操作说明：仓库根目录 使用说明.md；提交材料：提交说明.md；示例文件：示例文件/。");
+    out = el("pre", "dc-out", intro);
     panel.appendChild(out);
     document.body.appendChild(panel);
 
@@ -309,9 +367,19 @@
       ".dc-btn:hover{background:#e7f4f0;border-color:#3FA796;color:#0F6E8C}",
       ".dc-sub{font-size:11.5px;color:#5a7078;font-weight:600;margin-bottom:4px}",
       ".dc-out{white-space:pre-wrap;word-break:break-word;background:#0E2F3A;color:#d9f0ec;border-radius:8px;padding:10px;font:11.5px/1.5 ui-monospace,Consolas,monospace;max-height:290px;overflow:auto;margin:0}",
-      "@media(max-width:900px){.demo-console{position:static;width:auto;max-height:none;margin:12px;box-shadow:none}}"
+      ".demo-console.dc-collapsed .dc-note,.demo-console.dc-collapsed .dc-badge,.demo-console.dc-collapsed .dc-btns,.demo-console.dc-collapsed .dc-sub,.demo-console.dc-collapsed .dc-out{display:none}",
+      /* 窄窗口仍保持 fixed，避免控制台被追加到长页面底部而「看不见、点不到」 */
+      "@media(max-width:900px){.demo-console{position:fixed;left:8px;top:8px;width:min(300px,calc(100vw - 16px));max-height:calc(100vh - 16px);overflow:auto;z-index:9400}}"
     ].join("");
     document.head.appendChild(css);
+    /* 页面脚本报错时，在输出区给出可见提示，而不是让按钮静默失效 */
+    window.addEventListener("error", function(e){
+      if(!out) return;
+      var msg = "【页面脚本错误】" + (e && e.message ? e.message : "未知错误") +
+        (e && e.filename ? "　来源：" + String(e.filename).split("/").pop() : "");
+      out.textContent = msg + "\n\n" + out.textContent;
+      status();
+    });
     status();
   }
 
