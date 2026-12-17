@@ -45,7 +45,7 @@
       <strong>演示环境说明（务必如实告知验证人）：</strong>教材页面与样式为课程线上站点的真实静态资源；<code>classflow.js</code> / <code>classflow-cloud.js</code> 为本仓库改动后版本；云端数据库由 <code>demo/mock-cloud-sdk.js</code> 在本地内存模拟，<strong>不发任何网络请求、不写入线上云端生产数据</strong>；全部数据为示例 / 虚构，学号已脱敏，凭据常量已脱敏。理由见考题 1.2 第 3 条与 W-03。
     </div>
     <div class="note">
-      <strong>现场演示建议顺序：</strong>打开演示页 → 左侧「演示控制台」依次点 ① 载入示例名单（看重复/非法/空专业校验与汇总）→ ② 切换教师身份 → ④ 查看答题统计与 CSV → ⑤ 归档文本预览 → ⑥ 越权读取答案键检验；同时点击右下角悬浮条五个按钮走查 v1.0 原有功能。逐步操作稿见 <code>demo/演示说明.md</code>。
+      <strong>现场演示建议顺序：</strong>打开演示页 → 左侧「演示控制台」依次点 ① 载入示例名单（看重复/非法/空专业校验与汇总）→ ⑨ UI 口令切换教师 → ⑩ 载入示例题目到发布表单 → ④ 查看答题统计与 CSV → ⑤ 归档文本预览 → ⑥ 越权读取答案键检验 → ⑫ 查看提交材料；同时点击右下角悬浮条五个按钮走查 v1.0 原有功能。全量操作说明见 <a href="%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md">使用说明.md</a>，逐步稿见 <code>demo/演示说明.md</code>。
     </div>
   </section>
 
@@ -62,6 +62,15 @@
     <tr><td>D8</td><td>AI 交互过程证明</td><td><a href="08-AI%E4%BA%A4%E4%BA%92%E8%BF%87%E7%A8%8B%E8%AF%81%E6%98%8E.md">08-AI交互过程证明.md</a>、<code>08-AI交互过程证明/</code></td></tr>
   </table>
 
+  <h2 class="sec">演示前必读 · 口令、示例文件与提交</h2>
+  <table>
+    <tr><th>要找的东西</th><th>答案</th><th>位置</th></tr>
+    <tr><td>教师身份切换口令</td><td>演示环境口令为脱敏占位串 <code>isad-teacher-****</code>（含四个星号，与 <code>CFG.teacherCode</code> 一致）。控制台 ⑨ 会自动填入并走真实 <code>checkTeacherCode()</code> 校验；② 是直接切换身份的快捷方式。它不是真实凭据、不作安全鉴权，完整值不写入提交物。</td><td><a href="%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md">使用说明.md</a> §5</td></tr>
+    <tr><td>可导入的名单文件</td><td><code>示例名单-含脏数据.csv</code>（10 行，含 2 个重复学号 / 2 个非法学号 / 1 个空专业）、<code>示例名单-干净.csv</code>、<code>选课名单.json</code>；支持粘贴 / CSV / XLS / XLSX / JSON 五种入口，控制台 ⑪ 可现场下载含 BOM 的 CSV。</td><td><code>示例文件/</code>、<a href="%E7%A4%BA%E4%BE%8B%E6%96%87%E4%BB%B6/%E7%A4%BA%E4%BE%8B%E6%96%87%E4%BB%B6%E8%AF%B4%E6%98%8E.md">示例文件说明.md</a></td></tr>
+    <tr><td>题目文件</td><td><code>示例题目.json</code> 为教师端发布表单的照抄材料。<strong>系统没有题目批量导入功能</strong>，题目须在「互动 → 教师端 → 发布随堂题」逐条填写发布，控制台 ⑩ 可自动填好第 2 题。</td><td><a href="%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md">使用说明.md</a> §7</td></tr>
+    <tr><td>除了现场看还能提交</td><td>现场演示与验证通过后，到课程指定仓库 <code>DSDH-ar/ISAD</code> 新建 Issue，标题 <code>[期末上机] &lt;学号&gt;-&lt;姓名&gt;</code>，正文含完整仓库 https 链接、D8 路径与现场演示验证情况。可复制的正文模板、commit 记录、线上分享链接与检查清单已备齐。</td><td><a href="%E6%8F%90%E4%BA%A4%E8%AF%B4%E6%98%8E.md">提交说明.md</a></td></tr>
+  </table>
+
   <h2 class="sec">验证命令</h2>
   <table>
     <tr><th>命令</th><th>留存结果</th></tr>
@@ -72,8 +81,8 @@
   </table>
 
   <footer>
-    本页同时作为 GitHub Pages 入口：在仓库 Settings → Pages 选择 main 分支部署后，可得到形如
-    <code>https://beautifu1-girl2006.github.io/isad-classflow-2503408020/</code> 的线上分享链接，
+    本页同时作为 GitHub Pages 入口：已按 main 分支 / 根目录开启，线上分享链接为
+    <code>https://beautifu1-girl2006.github.io/isad-classflow-2503408020/</code>（构建完成后的实际可访问性由本人在课堂现场确认）；
     用于 07-部署交付.md §7.1.3 的链接与 sharecode 记录、以及 §7.1.5 现场演示记录。
     界面截图、真实凭据注入与现场量测仍须由本人在课堂现场完成，本仓库不声称已提供。
   </footer>

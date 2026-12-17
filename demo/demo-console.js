@@ -22,6 +22,10 @@
   function click(sel){ var n = document.querySelector(sel); if(n) n.click(); }
 
   var out, badge;
+  /* 演示环境教师口令：即 demo/classflow-cloud.js 中已脱敏的 CFG.teacherCode 占位值本身。
+     它是脱敏后的公开占位串，不是真实凭据，也不作安全鉴权；仅为让「切换身份」UI 的
+     checkTeacherCode() 校验链路可现场走通。完整值不写入本仓库任何提交物。 */
+  var DEMO_TEACHER_CODE = "isad-teacher-****";
 
   function print(title, text){
     out.textContent = "【" + title + "】\n" + String(text == null ? "(无输出)" : text);
@@ -76,7 +80,11 @@
       "ClassFlowCloud.setIdentity() 已执行；身份仅存 localStorage，用于 UI 角色区分。\n" +
       JSON.stringify(window.ClassFlowCloud.getIdentity(), null, 2) +
       "\n\n现在点击右下角悬浮条「互动」即可进入对应的教师端 / 学生端。\n" +
-      "注意：A3 教师身份改造本期不立项，此处沿用基线口令比对口径，凭据常量已脱敏。");
+      "【教师口令怎么用】本按钮是直接调用 setIdentity() 的快捷方式；若要走真实 UI 校验链路，\n" +
+      "请点 ⑨：会打开「进入课堂互动」弹窗、自动填入身份/课堂号/昵称与演示口令，再由\n" +
+      "checkTeacherCode() 真实比对后进入教师端。演示口令为脱敏占位串 " + DEMO_TEACHER_CODE + "\n" +
+      "（与 demo/classflow-cloud.js 的 CFG.teacherCode 一致），不是真实凭据、不作安全鉴权，\n" +
+      "完整值不写入本仓库任何提交物。注意：A3 教师身份改造本期不立项，凭据常量仅作脱敏。");
   }
 
   /* ③ 调用真实统计与 CSV 导出 */
@@ -153,6 +161,95 @@
       "界面截图与真实凭据注入仍按 07-部署交付.md §7.1.5 由本人在课堂现场补齐。");
   }
 
+  /* ⑨ 走真实 UI 的口令校验链路：进入课堂互动弹窗 → 填教师身份与演示口令 → enterLive() */
+  function uiTeacherLogin(){
+    if(!need()) return;
+    window.ClassFlowCloud.clearIdentity();
+    var tools = byId("cfTools");
+    if(tools && tools.hidden) click("#cfToggle");
+    click('[data-cf="live"]');
+    var role = byId("cfLiveRole");
+    if(!role){ print("提示", "未能打开「进入课堂互动」弹窗，请手动点右下角 ClassFlow → 互动。"); return; }
+    role.value = "teacher";
+    role.dispatchEvent(new Event("change"));
+    byId("cfLiveRoom").value = window.DEMO_DATA.room;
+    byId("cfLiveName").value = "演示教师（示例）";
+    byId("cfTeacherCode").value = DEMO_TEACHER_CODE;
+    click('[data-cf-modal="liveEnter"]');
+    status();
+    print("教师身份切换 · 真实 UI 口令校验结果",
+      "已打开「进入课堂互动」弹窗并自动填入：身份=教师、课堂号=" + window.DEMO_DATA.room +
+      "、昵称=演示教师（示例）、教师口令=" + DEMO_TEACHER_CODE + "（脱敏占位串）。\n" +
+      "checkTeacherCode() 真实比对结果：" +
+      JSON.stringify(window.ClassFlowCloud.checkTeacherCode(DEMO_TEACHER_CODE)) + "\n" +
+      "enterLive() 已执行 → setIdentity() + startLiveSync() + 教师端面板。当前身份：\n" +
+      JSON.stringify(window.ClassFlowCloud.getIdentity(), null, 2) +
+      "\n\n口令边界：教师口令仅用于本机切换演示角色，不写入云端、不作安全鉴权；\n" +
+      "A3 教师身份改造本期不立项（04-详细设计.md §4.4 有替换方案与残余风险）。\n" +
+      "如需手动重试：右下角 ClassFlow → 互动 → 切换身份，选择「教师」后输入上述脱敏占位串。");
+  }
+
+  /* ⑩ 把示例题目填进真实的「发布随堂题」表单，由操作者点「发布题目」写入本地 mock */
+  function fillQuestion(){
+    if(!need()) return;
+    var id = window.ClassFlowCloud.getIdentity();
+    if(!id || id.role !== "teacher"){
+      print("提示", "请先点 ② 或 ⑨ 切换为教师身份，再载入示例题目。"); return;
+    }
+    click('[data-cf="live"]');
+    var stem = byId("cfQStem"), opts = byId("cfQOpts"), ans = byId("cfQAnswer");
+    if(!stem || !opts || !ans){ print("提示", "未能打开教师端发布表单，请手动点悬浮条「互动」。"); return; }
+    var q = window.DEMO_DATA.questions[1];
+    stem.value = q.stem;
+    opts.value = JSON.parse(q.options).join("\n");
+    ans.value = String(q.answer_index);
+    print("示例题目已填入真实发布表单",
+      "题干：" + stem.value + "\n选项（每行一个）：\n" + opts.value +
+      "\n正确答案：" + "ABCD"[Number(ans.value)] + "（answer_index=" + ans.value + "）\n\n" +
+      "下一步：点弹窗中的「发布题目」→ publishQuestion() 真实写入本地 mock；\n" +
+      "再点 ③ 切学生 + 悬浮条「互动」，约 2 秒轮询后可见该题并作答。\n" +
+      "说明：v1.0 与本期 A1/A4/A5 均**没有题目批量导入功能**，题目只能由教师端表单逐条发布；\n" +
+      "仓库 示例文件/示例题目.json 是照抄用的题目示例与 A5 归档 questions.json 的字段口径，\n" +
+      "不是可导入的题库文件。逐字口径见 使用说明.md §5。");
+  }
+
+  /* ⑪ 生成可导入的示例名单 CSV，供悬浮条「名单 → 导入 → 选择文件」真实使用 */
+  function downloadSampleCsv(){
+    var text = window.DEMO_DATA.rosterText;
+    var blob = new Blob(["\ufeff" + text], {type: "text/csv;charset=utf-8"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "示例名单-含脏数据.csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+    print("示例名单文件已生成（可真实导入）",
+      "文件：示例名单-含脏数据.csv（UTF-8 含 BOM，10 行 + 表头）\n" +
+      "列：序号,学号,姓名,专业　·　含 2 个重复学号、2 个非法学号、1 个空专业。\n\n" +
+      "导入路径：右下角 ClassFlow → 名单 → 导入 → 「选择文件」选中该 CSV（或粘贴文本）→ 解析并预览 → 确认导入。\n" +
+      "预期：成功 6 行 / 跳过 4 行，重复行高亮、非法学号给行号、空专业填「未填写」。\n" +
+      "仓库内同样提供 示例文件/示例名单-含脏数据.csv、示例名单-干净.csv、选课名单.json，\n" +
+      "支持 CSV / XLS / XLSX / JSON / 粘贴五种入口（列映射由 guessMapping() 推断）。");
+  }
+
+  /* ⑫ 提交材料：给出可直接复制的 Issue 正文与必须本人回填的现场项 */
+  function submission(){
+    print("提交材料 · Issue 正文（可复制）与前置条件",
+      "提交位置：课程指定仓库 DSDH-ar/ISAD 新建 Issue（不是本仓库）\n" +
+      "标题：[期末上机] 2503408020-<姓名>　（<姓名> 由本人填写）\n\n" +
+      "正文（复制以下五项，尖括号项由本人在现场验证后如实回填）：\n" +
+      "1. 项目完整仓库地址：https://github.com/beautifu1-girl2006/isad-classflow-2503408020\n" +
+      "2. D8 证明文件路径：08-AI交互过程证明.md；附件目录 08-AI交互过程证明/\n" +
+      "3. 现场演示与验证情况：<演示时间 / 地点 / 验证人 / 功能清单 / 运行结果 / 提问答复>\n" +
+      "4. 线上分享链接与 sharecode：<现场生成后按 07-部署交付.md §7.1.3 同条记录给出>\n" +
+      "5. 仓库语义化提交记录：git log --oneline（现场展示）\n\n" +
+      "前置条件（考题 1.2 第 6 条）：先在课堂现场运行成果、展示提交记录与 AI 交互记录、\n" +
+      "陈述设计思路与人机交互流程，验证通过后方可提交 Issue；未完成现场验证即提交不予接收。\n" +
+      "完整模板：提交说明.md、07-部署交付.md §7.1.4 / §7.1.5 / §7.7。\n" +
+      "本演示环境不代提交、不预填演示结论、不生成 sharecode，均由本人如实填写。");
+  }
+
   function reset(){
     try {
       ["isad_classflow_roster_v1", "isad_classflow_prompted_v1",
@@ -180,7 +277,11 @@
       ["⑤ 归档文本预览（dryRun）", archivePreview],
       ["⑥ 越权读取答案键检验", securityProbe],
       ["⑦ 查看可复核的运行证据", evidence],
-      ["⑧ 重置演示环境", reset]
+      ["⑧ 重置演示环境", reset],
+      ["⑨ UI 口令切换教师（演示口令）", uiTeacherLogin],
+      ["⑩ 载入示例题目到发布表单", fillQuestion],
+      ["⑪ 下载可导入的示例名单 CSV", downloadSampleCsv],
+      ["⑫ 查看提交材料 / Issue 正文", submission]
     ];
     var box = el("div", "dc-btns");
     items.forEach(function(it){
@@ -191,7 +292,7 @@
     });
     panel.appendChild(box);
     panel.appendChild(el("div", "dc-sub", "运行输出（由改动后的真实代码产生，未改写）"));
-    out = el("pre", "dc-out", "点击上方按钮开始演示。建议顺序：① → ② → ④ → ⑤ → ⑥。\n\n右下角 ClassFlow 悬浮条五个按钮（名单 / 互动 / 弹幕 / 练习 / 上传）均可点击，与线上站点一致。");
+    out = el("pre", "dc-out", "点击上方按钮开始演示。建议顺序：① → ⑨ → ⑩ → ④ → ⑤ → ⑥ → ⑫。\n\n右下角 ClassFlow 悬浮条五个按钮（名单 / 互动 / 弹幕 / 练习 / 上传）均可点击，与线上站点一致。\n全量操作说明：仓库根目录 使用说明.md；提交材料：提交说明.md；示例文件：示例文件/。");
     panel.appendChild(out);
     document.body.appendChild(panel);
 
