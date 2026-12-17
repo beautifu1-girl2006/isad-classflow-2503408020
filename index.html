@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClassFlow 期末上机成果 · 演示入口</title>
+<style>
+  :root{--teal:#0F6E8C;--green:#3FA796;--dark:#0E2F3A;--line:#d7e6e3;--light:#f2f8f7}
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.7 system-ui,-apple-system,"Microsoft YaHei",sans-serif;color:#17323b;background:linear-gradient(160deg,#f7fbfa,#eaf4f2)}
+  .wrap{max-width:920px;margin:0 auto;padding:40px 24px 60px}
+  header{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:26px}
+  .kicker{font-size:12px;letter-spacing:.12em;color:var(--green);font-weight:700}
+  h1{font-size:26px;margin:8px 0 6px;color:var(--dark)}
+  .sub{color:#5a7078;font-size:14px;margin:0}
+  .hero{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;margin-bottom:22px;box-shadow:0 12px 32px rgba(14,47,58,.08)}
+  .hero h2{margin:0 0 8px;font-size:19px;color:var(--teal)}
+  .hero p{margin:0 0 18px;color:#3d5560}
+  .btn{display:inline-block;background:linear-gradient(135deg,var(--teal),var(--green));color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 26px;font-size:15px;box-shadow:0 10px 24px rgba(15,110,140,.28)}
+  .btn:hover{transform:translateY(-2px)}
+  .note{background:var(--light);border-left:3px solid var(--green);border-radius:0 8px 8px 0;padding:12px 16px;font-size:13px;color:#405a62;margin-top:16px}
+  h2.sec{font-size:17px;margin:28px 0 12px;color:var(--dark);border-left:4px solid var(--green);padding-left:10px}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:13.5px}
+  th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left}
+  th{background:#eef6f4;color:var(--dark);font-weight:700}
+  td a{color:var(--teal);text-decoration:none}
+  td a:hover{text-decoration:underline}
+  code{background:#eef4f3;padding:1px 5px;border-radius:4px;font-size:12.5px}
+  footer{margin-top:30px;font-size:12.5px;color:#677e86;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">ISAD · 期末上机考试成果</div>
+    <h1>面向真实课堂的 ClassFlow 系统优化与完善</h1>
+    <p class="sub">交付仓库：<code>isad-classflow-2503408020</code>　·　选题：A1 名单导入健壮性 + A4 答题统计增强 + A5 课堂过程数据入仓</p>
+  </header>
+
+  <section class="hero">
+    <h2>课堂现场演示入口</h2>
+    <p>点击下面按钮打开<strong>数字教材页面 + 改进后的 ClassFlow 悬浮条</strong>。页面加载的是本仓库 D5 交付的改动后源码副本，云端 SDK 由本地内存 mock 实现，可完整演示三项改进的实际效果。</p>
+    <a class="btn" href="demo/html%E6%95%99%E6%9D%90/index.html">进入演示 →</a>
+    <div class="note">
+      <strong>演示环境说明（务必如实告知验证人）：</strong>教材页面与样式为课程线上站点的真实静态资源；<code>classflow.js</code> / <code>classflow-cloud.js</code> 为本仓库改动后版本；云端数据库由 <code>demo/mock-cloud-sdk.js</code> 在本地内存模拟，<strong>不发任何网络请求、不写入线上云端生产数据</strong>；全部数据为示例 / 虚构，学号已脱敏，凭据常量已脱敏。理由见考题 1.2 第 3 条与 W-03。
+    </div>
+    <div class="note">
+      <strong>现场演示建议顺序：</strong>打开演示页 → 左侧「演示控制台」依次点 ① 载入示例名单（看重复/非法/空专业校验与汇总）→ ② 切换教师身份 → ④ 查看答题统计与 CSV → ⑤ 归档文本预览 → ⑥ 越权读取答案键检验；同时点击右下角悬浮条五个按钮走查 v1.0 原有功能。逐步操作稿见 <code>demo/演示说明.md</code>。
+    </div>
+  </section>
+
+  <h2 class="sec">交付物索引（D1–D8）</h2>
+  <table>
+    <tr><th>编号</th><th>交付物</th><th>路径</th></tr>
+    <tr><td>D1</td><td>规划与可行性报告</td><td><a href="01-%E8%A7%84%E5%88%92%E4%B8%8E%E5%8F%AF%E8%A1%8C%E6%80%A7.md">01-规划与可行性.md</a></td></tr>
+    <tr><td>D2</td><td>需求分析说明书</td><td><a href="02-%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90.md">02-需求分析.md</a></td></tr>
+    <tr><td>D3</td><td>总体设计说明书（HLD）</td><td><a href="03-%E6%80%BB%E4%BD%93%E8%AE%BE%E8%AE%A1.md">03-总体设计.md</a></td></tr>
+    <tr><td>D4</td><td>详细设计说明书</td><td><a href="04-%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A1.md">04-详细设计.md</a></td></tr>
+    <tr><td>D5</td><td>成果物与变更说明</td><td><code>05-实施成果/</code>、<a href="CHANGELOG.md">CHANGELOG.md</a></td></tr>
+    <tr><td>D6</td><td>测试报告</td><td><a href="06-%E6%B5%8B%E8%AF%95%E6%8A%A5%E5%91%8A.md">06-测试报告.md</a></td></tr>
+    <tr><td>D7</td><td>部署交付手册</td><td><a href="07-%E9%83%A8%E7%BD%B2%E4%BA%A4%E4%BB%98.md">07-部署交付.md</a></td></tr>
+    <tr><td>D8</td><td>AI 交互过程证明</td><td><a href="08-AI%E4%BA%A4%E4%BA%92%E8%BF%87%E7%A8%8B%E8%AF%81%E6%98%8E.md">08-AI交互过程证明.md</a>、<code>08-AI交互过程证明/</code></td></tr>
+  </table>
+
+  <h2 class="sec">验证命令</h2>
+  <table>
+    <tr><th>命令</th><th>留存结果</th></tr>
+    <tr><td><code>node --check classflow.js</code></td><td>退出码 0</td></tr>
+    <tr><td><code>node --check classflow-cloud.js</code></td><td>退出码 0</td></tr>
+    <tr><td><code>node 05-实施成果/verify.js</code></td><td>22 项检查 PASS 22 / FAIL 0；验收点 20/20 通过</td></tr>
+    <tr><td>v1.0 五类功能回归</td><td>5 项全绿，通过率 100%</td></tr>
+  </table>
+
+  <footer>
+    本页同时作为 GitHub Pages 入口：在仓库 Settings → Pages 选择 main 分支部署后，可得到形如
+    <code>https://beautifu1-girl2006.github.io/isad-classflow-2503408020/</code> 的线上分享链接，
+    用于 07-部署交付.md §7.1.3 的链接与 sharecode 记录、以及 §7.1.5 现场演示记录。
+    界面截图、真实凭据注入与现场量测仍须由本人在课堂现场完成，本仓库不声称已提供。
+  </footer>
+</div>
+</body>
+</html>
