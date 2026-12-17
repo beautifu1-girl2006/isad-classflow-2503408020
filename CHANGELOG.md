@@ -78,3 +78,14 @@ node 05-实施成果/generate-sample.js   # 重新生成示例/虚构归档文�
 | **结果** | 双文件语法检查退出码 0；`verify.js` 22 项检查 PASS 22 / FAIL 0、验收点 20/20 通过、全仓凭据检索 0 命中；演示环境等价自检 PASS 13 / FAIL 0；本地静态服务下根入口与演示页 HTTP 200。Pages 链接构建完成后的实际可访问性由本人在课堂现场确认。 |
 
 补充口径：演示环境教师口令为脱敏占位串 `isad-teacher-****`（与 `CFG.teacherCode` 一致），控制台 ⑨ 走真实 `checkTeacherCode()` 校验链路；**系统没有题目批量导入功能**，`示例文件/示例题目.json` 仅为教师端发布表单照抄材料。`示例文件/` 为演示输入材料，非 D1–D8 交付物、非入仓文本，不含真实名单 / 完整学号 / 凭据 / 答案键字段。本仓库不代提交 Issue、不预填现场演示结论与 sharecode 取值。
+
+## 五、补齐教材章节正文（Week 16 · 演示可阅读性）
+
+| 四要素 | 内容 |
+|---|---|
+| **改动文件** | 新增 `demo/html教材/ch01.html`～`ch09.html`、`lab-redesign.html`、`project-packs.html`、`demo/pages/appendix.html`；对九章正文与 `project-packs.html` 注入 `demo-data.js` / `mock-cloud-sdk.js` / `demo-console.js` 三个本地脚本并把配图改为课程原站在线 GET；同步修正 `使用说明.md`、`demo/演示说明.md`、`README.md` 中「章节链接 404 属预期」的过期口径。 |
+| **改动原因** | 现场点击教材门户九章卡片原先 404（演示副本只有门户首页），无法"读到哪、练到哪"，也不利于展示方向 4「数字教材嵌入」。补齐真实章节正文后，每章都能打开并沿用同一套改进后悬浮条与控制台，正文为课程原站真实静态资源，不杜撰、不改写。不改 `classflow.js` / `classflow-cloud.js`、不改云端策略与 `fetchQuestions()` 列清单、不改 RLS。 |
+| **验证命令** | 本地静态服务逐章 HTTP 探测；`grep` 校验脚本顺序与图片在线化；`node 05-实施成果/verify.js`。 |
+| **结果** | 本地 `ch01`～`ch09`、`lab-redesign`、`project-packs`、`appendix` 全部 HTTP 200；每章 6 个脚本顺序为 demo-data → mock-cloud-sdk → app → classflow-cloud → classflow → demo-console；配图为 `<img src="https://dsdh-ar.github.io/ISAD/images/...">`；`verify.js` 22 项 PASS / 20 验收点通过、凭据 0 命中。配图在线 GET 仅只读静态图片，不触碰云端数据库，已在文档中与"互动不发云端请求"口径区分。 |
+
+补充口径：章节正文页来自课程公开数字教材站点，配图走其公开静态资源（在线演示需联网，离线时正文可读但配图不显示）；原站内容版权归课程组，本仓库仅作课程作业演示副本，不声明原创。
