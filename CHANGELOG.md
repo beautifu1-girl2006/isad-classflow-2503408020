@@ -89,3 +89,14 @@ node 05-实施成果/generate-sample.js   # 重新生成示例/虚构归档文�
 | **结果** | 本地 `ch01`～`ch09`、`lab-redesign`、`project-packs`、`appendix` 全部 HTTP 200；每章 6 个脚本顺序为 demo-data → mock-cloud-sdk → app → classflow-cloud → classflow → demo-console；配图为 `<img src="https://dsdh-ar.github.io/ISAD/images/...">`；`verify.js` 22 项 PASS / 20 验收点通过、凭据 0 命中。配图在线 GET 仅只读静态图片，不触碰云端数据库，已在文档中与"互动不发云端请求"口径区分。 |
 
 补充口径：章节正文页来自课程公开数字教材站点，配图走其公开静态资源（在线演示需联网，离线时正文可读但配图不显示）；原站内容版权归课程组，本仓库仅作课程作业演示副本，不声明原创。
+
+## 六、收尾体检与一致性修正（Week 16 · 交付前）
+
+| 四要素 | 内容 |
+|---|---|
+| **改动文件** | 新增 `00-现状痛点分析与方法说明.md`（272 行证据底稿，D1 多处引用，原先只在工作区）；修复 `demo/html教材/` 章节页 87 处与 `demo/pages/appendix.html` 2 处失效相对引用（`../media/` 配图改为课程原站只读 GET、延伸页改绝对地址）；同步 `index.html`、`README.md`、`使用说明.md`、`demo/演示说明.md`、`提交说明.md` 的 Pages 状态口径与索引；`提交说明.md` 新增 §8「收尾状态核对」。 |
+| **改动原因** | 收尾全仓体检发现三类真实缺陷：① D1 引用的证据底稿未入仓，判卷人无法复核「现象—影响—证据」；② 章节页除 `../images/` 外还有 `../media/` 等 102 处相对资源失效，现场会看到裂图；③ Pages 已 `built` 但多处仍写「初始 building / 构建完成后由本人确认」，与实测不符。按考题 4.7「文档描述与成果实现不一致 每处 −3」修正，保证口徑一致。不改 `classflow.js` / `classflow-cloud.js`、不改云端策略与 `fetchQuestions()` 列清单、不改 RLS，不伪造现场记录。 |
+| **验证命令** | 全仓路径 / HTML 引用体检脚本（工作区临时脚本，不入仓）；`node --check classflow.js`、`node --check classflow-cloud.js`、`node --check demo/demo-console.js`；`node 05-实施成果/verify.js`；`node .analysis/demo-smoke.js`；本地 8765 端口与 Pages 线上 HTTP 探测；凭据完整值全仓检索。 |
+| **结果** | HTML 相对引用**失效 0 项**（修复前 102 项）；原站配图与延伸页抽样 HTTP 200；三份 JS 语法检查退出码 0；`verify.js` 22 项 PASS / 20 验收点通过、凭据 0 命中；演示等价自检 PASS 13 / FAIL 0；本地 10 项资源全 200。Pages 构建状态 `built`。 |
+
+补充口径：章节正文配图、延伸页与附录下载资源均来自课程公开数字教材站点，为**只读静态 GET**，不涉及云端数据库读写，已在 `README.md` / `使用说明.md` 中与「互动逻辑不发云端 API 请求」明确区分；离线时正文可读、配图不显示。底稿入仓仅为支撑 D1 证据链，不改动 D1–D8 交付物编号与文件名。

@@ -17,7 +17,7 @@
 | D7 | 部署交付手册 | `07-部署交付.md` |
 | D8 | AI 交互过程证明文件 | `08-AI交互过程证明.md`、`08-AI交互过程证明/` |
 
-附：代码基线 `classflow.js` 与 `classflow-cloud.js`。
+附：代码基线 `classflow.js` 与 `classflow-cloud.js`；现状痛点与方法的证据底稿 `00-现状痛点分析与方法说明.md`（D1 引用它作为「现象—影响—证据」底稿，入仓供判卷人复核）。
 
 ## 快速上手（演示 / 使用 / 提交）
 
@@ -57,7 +57,7 @@ node 05-实施成果/verify.js
 - 教材门户页与九章正文均为课程线上站点的真实静态资源：点「进入演示 →」后，门户页九章卡片可逐章打开 `demo/html教材/ch01.html`～`ch09.html` 阅读真实教材内容，每章同样注入改进后的悬浮条与演示控制台；实验体系、场景项目包、附录页也已补齐。正文配图从课程原站 `dsdh-ar.github.io/ISAD/images/` 在线加载，不复制入库。
 - 云端 SDK 由 `demo/mock-cloud-sdk.js` 在本地内存实现，在 `classflow-cloud.js` 之前加载，**互动逻辑不发云端 API 请求、不写入线上云端生产数据、不写生产分支**（考题 1.2 第 3 条、W-03）；数据全部来自 `demo/demo-data.js` 的示例 / 虚构数据，虚构课堂号 `ISAD-DEMO-01`。唯一的网络 GET 是章节页正文配图从课程原站静态资源加载（只读图片，不触碰数据库）。
 - 左侧「演示控制台」共 12 个按钮，调用 `window.ClassFlow` / `window.ClassFlowCloud` 的公开方法，逐项演示 A1 名单校验、UI 口令切换教师、示例题目填入发布表单、A4 统计与 CSV、A5 归档文本、越权读取答案键被拒、可导入示例名单下载、Issue 正文模板等真实运行结果；运行输出未预置、未改写。
-- 打开方式：双击 `index.html`，或在仓库根目录执行 `python -m http.server 8000` 后访问 `http://localhost:8000/`；GitHub Pages 已按 `main` 分支 / 根目录开启，线上分享链接为 https://beautifu1-girl2006.github.io/isad-classflow-2503408020/ ，供 §7.1.3 / §7.1.5 记录（构建完成后的实际可访问性由本人现场确认）。
+- 打开方式：双击 `index.html`，或在仓库根目录执行 `python -m http.server 8000` 后访问 `http://localhost:8000/`；GitHub Pages 已按 `main` 分支 / 根目录开启，线上分享链接为 https://beautifu1-girl2006.github.io/isad-classflow-2503408020/ ，供 §7.1.3 / §7.1.5 记录（已构建完成并实测首页 / 章节 / 文档 HTTP 200，课堂现场仍须本人打开确认）。
 - 现场可导入的 CSV / JSON 与题目照抄材料在 `示例文件/`；全量功能说明（含教师口令、名单与题目文件用法、控制台 12 按钮速查、提交方式）在 `使用说明.md`。
 - 逐步操作稿与诚实声明见 `demo/演示说明.md`，链路自检结果见 `demo/自检输出.md`（Node 端等价自检 13 项 PASS，非浏览器截图）。
 
